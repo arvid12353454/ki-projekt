@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KI-Kompass | Nachhaltigkeit im KI-Zeitalter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #16a34a;
+            --green-light: #22c55e;
+            --green-pale: #f0fdf4;
+            --green-mid: #dcfce7;
+            --ink: #0f1f0f;
+            --ink-mid: #374151;
+            --ink-light: #6b7280;
+            --sand: #fafaf8;
+            --white: #ffffff;
+            --red: #dc2626;
+            --amber: #d97706;
+            --blue: #2563eb;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--sand);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(250,250,248,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem; color: var(--green);
+            display: flex; align-items: center; gap: .5rem;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex; gap: 2rem; list-style: none;
+        }
+        .nav-links a {
+            font-size: .85rem; font-weight: 500;
+            color: var(--ink-mid); text-decoration: none;
+            transition: color .2s;
+        }
+        .nav-links a:hover { color: var(--green); }
+        .nav-badge {
+            font-size: .7rem; font-weight: 600;
+            background: var(--green-mid); color: var(--green);
+            border-radius: 20px; padding: .3rem .9rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 90vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            padding: 5rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, #dcfce7 0%, transparent 70%),
+                        radial-gradient(ellipse 40% 30% at 80% 80%, #bbf7d0 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .hero-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+            color: var(--green); margin-bottom: 1.5rem;
+            background: var(--green-mid); border-radius: 20px;
+            padding: .35rem 1rem; display: inline-block;
+        }
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            line-height: 1.0; color: var(--ink);
+            max-width: 900px; margin: 0 auto 1.5rem;
+        }
+        .hero h1 em { color: var(--green); font-style: italic; }
+        .hero-sub {
+            font-size: 1.15rem; color: var(--ink-mid);
+            max-width: 560px; margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+        .hero-ctas {
+            display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+        }
+        .btn-primary {
+            background: var(--green); color: #fff;
+            padding: .85rem 2rem; border-radius: 40px;
+            font-weight: 600; text-decoration: none; font-size: .95rem;
+            transition: background .2s, transform .15s;
+            display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .btn-primary:hover { background: #15803d; transform: translateY(-2px); }
+        .btn-ghost {
+            background: #fff; color: var(--ink);
+            padding: .85rem 2rem; border-radius: 40px;
+            font-weight: 600; text-decoration: none; font-size: .95rem;
+            border: 1.5px solid #e5e7eb;
+            transition: border-color .2s, transform .15s;
+        }
+        .btn-ghost:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+
+        /* ── STAT STRIP ── */
+        .stat-strip {
+            background: var(--ink); color: #fff;
+            padding: 3.5rem 2rem;
+        }
+        .stat-strip-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem; color: var(--green-light); line-height: 1;
+        }
+        .stat-desc { font-size: .8rem; color: #9ca3af; margin-top: .5rem; line-height: 1.4; }
+
+        /* ── SECTIONS COMMON ── */
+        section { padding: 5rem 2rem; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+            color: var(--green); margin-bottom: .75rem;
+        }
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;
+        }
+        .section-lead { color: var(--ink-mid); max-width: 600px; line-height: 1.7; margin-bottom: 3rem; }
+
+        /* ── RANKING TABLE ── */
+        #vergleich { background: #fff; }
+        .filter-bar { display: flex; gap: .6rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn {
+            padding: .45rem 1.1rem; border-radius: 20px; font-size: .8rem; font-weight: 600;
+            cursor: pointer; border: 1.5px solid #e5e7eb;
+            background: #fff; color: var(--ink-mid); transition: all .2s;
+        }
+        .filter-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+        .ranking-table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        thead tr { border-bottom: 2px solid #f3f4f6; }
+        th {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .65rem; text-transform: uppercase; letter-spacing: .1em;
+            color: var(--ink-light); padding: 1rem 1.2rem; text-align: left; font-weight: 700;
+        }
+        tbody tr { border-bottom: 1px solid #f9fafb; transition: background .15s; }
+        tbody tr:hover { background: var(--green-pale); }
+        td { padding: 1.1rem 1.2rem; vertical-align: middle; }
+        .model-name { font-weight: 600; font-size: .95rem; }
+        .model-brand { font-size: .75rem; color: var(--ink-light); }
+        .eco-leaves { font-size: 1.1rem; letter-spacing: -.1em; }
+        .badge {
+            display: inline-block; font-size: .7rem; font-weight: 700;
+            padding: .3rem .8rem; border-radius: 20px;
+        }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-amber { background: #fef3c7; color: #92400e; }
+        .badge-red   { background: #fee2e2; color: #991b1b; }
+        .badge-blue  { background: #dbeafe; color: #1e40af; }
+        .badge-gray  { background: #f3f4f6; color: #4b5563; }
+        .type-pill {
+            font-size: .65rem; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+            padding: .2rem .6rem; border-radius: 4px; background: #f3f4f6; color: #374151;
+        }
+        .cert-glow { box-shadow: 0 0 12px rgba(34,197,94,.35); }
+
+        /* ── MOBILE CARDS ── */
+        .mobile-card {
+            background: #fff; border-radius: 16px; padding: 1.25rem;
+            border: 1px solid #f3f4f6; margin-bottom: 1rem;
+        }
+        .mobile-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
+
+        /* ── ECO RECHNER ── */
+        #rechner { background: var(--green-pale); }
+        .calculator-card {
+            background: var(--ink); color: #fff;
+            border-radius: 24px; padding: 3rem;
+            max-width: 800px; margin: 0 auto;
+            position: relative; overflow: hidden;
+        }
+        .calc-bg {
+            position: absolute; top: -60px; right: -60px;
+            width: 250px; height: 250px;
+            background: radial-gradient(circle, rgba(34,197,94,.25), transparent 70%);
+            pointer-events: none;
+        }
+        .calc-input-wrap { position: relative; margin: 1.5rem 0; }
+        .calc-input-wrap label {
+            display: block; font-family: 'JetBrains Mono', monospace;
+            font-size: .7rem; text-transform: uppercase; letter-spacing: .1em;
+            color: #6ee7b7; margin-bottom: .5rem;
+        }
+        .calc-input-wrap select,
+        .calc-input-wrap input[type=number] {
+            width: 100%; background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.15);
+            color: #fff; border-radius: 12px;
+            padding: 1rem 1.2rem; font-size: 1.05rem;
+            font-family: 'DM Sans', sans-serif;
+            outline: none; transition: border-color .2s;
+        }
+        .calc-input-wrap input[type=number]:focus,
+        .calc-input-wrap select:focus { border-color: var(--green-light); }
+        .calc-input-wrap select option { background: #1f2937; }
+        .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem; }
+        .result-card {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 14px; padding: 1.25rem;
+        }
+        .result-icon { font-size: 1.6rem; margin-bottom: .5rem; }
+        .result-value { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: #6ee7b7; }
+        .result-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: #6b7280; margin-top: .25rem; }
+
+        /* Slider */
+        input[type=range] {
+            -webkit-appearance: none; appearance: none;
+            width: 100%; height: 6px; border-radius: 3px;
+            background: rgba(255,255,255,.15); outline: none; margin-top: .5rem;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 20px; height: 20px;
+            border-radius: 50%; background: var(--green-light); cursor: pointer;
+        }
+
+        /* ── WISSENS-CARDS ── */
+        #wissen { background: #fff; }
+        .wissen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .wissen-card {
+            border-radius: 16px; padding: 2rem;
+            border: 1px solid #e5e7eb; position: relative; overflow: hidden;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .wissen-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+        .wissen-card .card-num {
+            font-family: 'DM Serif Display', serif; font-size: 3.5rem;
+            color: var(--green-pale); position: absolute;
+            top: 1rem; right: 1.5rem; line-height: 1;
+        }
+        .wissen-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .75rem; }
+        .wissen-card p { font-size: .88rem; color: var(--ink-mid); line-height: 1.7; }
+        .wissen-card .card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+        /* ── TIMELINE ── */
+        #verlauf { background: var(--sand); }
+        .timeline { position: relative; max-width: 700px; margin: 0 auto; }
+        .timeline::before {
+            content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+            width: 2px; background: var(--green-mid);
+        }
+        .tl-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+        .tl-dot {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: var(--green); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: .85rem; flex-shrink: 0;
+            position: relative; z-index: 1;
+        }
+        .tl-body { padding-top: .5rem; }
+        .tl-phase {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .65rem; text-transform: uppercase; letter-spacing: .1em;
+            color: var(--green); margin-bottom: .3rem;
+        }
+        .tl-title { font-weight: 600; margin-bottom: .4rem; }
+        .tl-text { font-size: .88rem; color: var(--ink-mid); line-height: 1.6; }
+
+        /* ── QUELLEN ── */
+        #quellen { background: #fff; }
+        .quellen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+        .quelle-card {
+            border: 1.5px solid #e5e7eb; border-radius: 12px;
+            padding: 1.25rem; display: flex; gap: 1rem; align-items: flex-start;
+            transition: border-color .2s;
+        }
+        .quelle-card:hover { border-color: var(--green); }
+        .quelle-icon {
+            width: 36px; height: 36px; border-radius: 8px;
+            background: var(--green-pale); display: flex; align-items: center;
+            justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+        }
+        .quelle-title { font-weight: 600; font-size: .88rem; margin-bottom: .25rem; }
+        .quelle-meta { font-size: .75rem; color: var(--ink-light); }
+        .quelle-type {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .6rem; font-weight: 700; text-transform: uppercase;
+            padding: .15rem .5rem; border-radius: 4px;
+            display: inline-block; margin-top: .4rem;
+        }
+
+        /* ── ABOUT TEAM ── */
+        #team { background: var(--green-pale); }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+        .team-card {
+            background: #fff; border-radius: 16px; padding: 1.75rem;
+            text-align: center; border: 1px solid #e5e7eb;
+        }
+        .team-avatar {
+            width: 70px; height: 70px; border-radius: 50%;
+            background: var(--green); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem; margin: 0 auto 1rem;
+        }
+        .team-name { font-weight: 600; margin-bottom: .3rem; }
+        .team-role { font-size: .8rem; color: var(--ink-light); }
+
+        /* ── GLOSSAR ── */
+        #glossar { background: var(--sand); }
+        .glossar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .glossar-item {
+            padding: 1.25rem; border-radius: 12px;
+            background: #fff; border: 1px solid #f3f4f6;
+        }
+        .glossar-term {
+            font-family: 'JetBrains Mono', monospace; font-weight: 700;
+            color: var(--green); font-size: .9rem; margin-bottom: .5rem;
+        }
+        .glossar-def { font-size: .84rem; color: var(--ink-mid); line-height: 1.6; }
+
+        /* ── FOOTER ── */
+        footer { background: var(--ink); color: #fff; padding: 4rem 2rem 2rem; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--green-light); margin-bottom: .75rem; }
+        .footer-desc { font-size: .85rem; color: #6b7280; line-height: 1.7; }
+        .footer-heading { font-family: 'JetBrains Mono', monospace; font-size: .65rem; text-transform: uppercase; letter-spacing: .12em; color: #9ca3af; margin-bottom: 1rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: .5rem; }
+        .footer-links a { color: #9ca3af; text-decoration: none; font-size: .85rem; transition: color .2s; }
+        .footer-links a:hover { color: var(--green-light); }
+        .footer-bottom { border-top: 1px solid #1f2937; padding-top: 2rem; text-align: center; font-size: .75rem; color: #4b5563; }
+
+        /* ── PROGRESS RING ── */
+        .progress-ring-wrap { display: flex; align-items: center; gap: .5rem; }
+        svg.ring { width: 36px; height: 36px; transform: rotate(-90deg); }
+        .ring-bg { fill: none; stroke: #f3f4f6; stroke-width: 4; }
+        .ring-fg { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .result-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .timeline::before { left: 18px; }
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp .6s ease both; }
+        .delay-1 { animation-delay: .1s; }
+        .delay-2 { animation-delay: .2s; }
+        .delay-3 { animation-delay: .3s; }
+    </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+    <a class="nav-logo" href="#">🧭 KI-Kompass</a>
+    <ul class="nav-links">
+        <li><a href="#wissen">Fakten</a></li>
+        <li><a href="#vergleich">Modell-Ranking</a></li>
+        <li><a href="#rechner">Eco-Rechner</a></li>
+        <li><a href="#verlauf">Projektverlauf</a></li>
+        <li><a href="#quellen">Quellen</a></li>
+    </ul>
+    <span class="nav-badge">v1.0 · SEMINAR 2026</span>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div style="position:relative; z-index:1;">
+        <div class="hero-kicker fade-up">📚 Schulprojekt · Seminar · 2026</div>
+        <h1 class="fade-up delay-1">Nachhaltigkeit<br>im <em>KI-Zeitalter</em>.</h1>
+        <p class="hero-sub fade-up delay-2">
+            KI-Modelle verbrauchen Strom, Wasser und seltene Rohstoffe.
+            Unser Projekt analysiert, wie viel – und warum das niemand zeigt.
+        </p>
+        <div class="hero-ctas fade-up delay-3">
+            <a href="#vergleich" class="btn-primary">→ Zum Modell-Ranking</a>
+            <a href="#rechner" class="btn-ghost">💧 Eco-Rechner starten</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── STAT STRIP ── -->
+<div class="stat-strip">
+    <div class="stat-strip-inner">
+        <div class="stat-item">
+            <div class="stat-number">10 ml</div>
+            <div class="stat-desc">Kühlwasser pro KI-Anfrage<br><em>(Schätzwert, Li et al. 2023)</em></div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">~1 000×</div>
+            <div class="stat-desc">Mehr Energie als eine<br>normale Google-Suche</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">17 Mrd.</div>
+            <div class="stat-desc">ChatGPT-Anfragen/Monat<br>(2024, geschätzt)</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-desc">Hyperscaler veröffentlichen<br>Wasserverbrauch transparent</div>
+        </div>
+    </div>
+</div>
+
+<!-- ── WISSEN / FAKTEN ── -->
+<section id="wissen">
+    <div class="section-inner">
+        <div class="section-label">Faktencheck</div>
+        <h2 class="section-title">Was steckt hinter dem Hype?</h2>
+        <p class="section-lead">Moderne Sprachmodelle sind leistungsstark – aber nicht kostenlos. Diese Fakten bildeten die Grundlage unserer Recherche.</p>
+
+        <div class="wissen-grid">
+            <div class="wissen-card" style="background:#f0fdf4; border-color:#bbf7d0;">
+                <span class="card-num">01</span>
+                <div class="card-icon">💧</div>
+                <h3>Wasserverbrauch</h3>
+                <p>Rechenzentren brauchen Millionen Liter Wasser zum Kühlen. Training von GPT-3 verbrauchte laut Schätzungen ca. 700.000 Liter – vergleichbar mit 370 BMW-Limousinen, die vollständig lackiert werden.</p>
+            </div>
+            <div class="wissen-card" style="background:#fff7ed; border-color:#fed7aa;">
+                <span class="card-num">02</span>
+                <div class="card-icon">⚡</div>
+                <h3>Stromverbrauch</h3>
+                <p>Eine einzelne KI-Anfrage kostet ca. 10× mehr Strom als eine Google-Suche. GPT-4 soll über 100 Milliarden Parameter haben – je mehr Parameter, desto mehr Energie pro Anfrage.</p>
+            </div>
+            <div class="wissen-card" style="background:#eff6ff; border-color:#bfdbfe;">
+                <span class="card-num">03</span>
+                <div class="card-icon">⛏️</div>
+                <h3>Hardware & Rohstoffe</h3>
+                <p>GPUs enthalten Kobalt, Lithium und seltene Erden. Die Herstellung einer Nvidia A100 erzeugt erhebliche CO₂-Emissionen. Recycling von KI-Hardware ist kaum geregelt.</p>
+            </div>
+            <div class="wissen-card" style="background:#fdf4ff; border-color:#e9d5ff;">
+                <span class="card-num">04</span>
+                <div class="card-icon">🔒</div>
+                <h3>Intransparenz</h3>
+                <p>Die meisten Unternehmen veröffentlichen keine genauen Zahlen. Nur Google, Microsoft und Meta haben Environmental Reports – aber mit unterschiedlichen Messmethoden.</p>
+            </div>
+            <div class="wissen-card" style="background:#fff1f2; border-color:#fecdd3;">
+                <span class="card-num">05</span>
+                <div class="card-icon">🌍</div>
+                <h3>CO₂-Fußabdruck</h3>
+                <p>Training von BLOOM (176B Parameter) erzeugte ca. 25 Tonnen CO₂ – vergleichbar mit 5 transatlantischen Flügen. Luccioni et al. (2023) zeigen: Bildgenerierung ist 30× teurer als Textgenerierung.</p>
+            </div>
+            <div class="wissen-card" style="background:#f0fdfa; border-color:#99f6e4;">
+                <span class="card-num">06</span>
+                <div class="card-icon">✅</div>
+                <h3>Lösungsansätze</h3>
+                <p>Kleine, spezialisierte Modelle (z. B. Llama, Mistral) brauchen weniger Ressourcen. Ökoenergie-Rechenzentren, Quantisierung und lokale Ausführung reduzieren den Footprint erheblich.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── RANKING ── -->
+<section id="vergleich">
+    <div class="section-inner">
+        <div class="section-label">Modell-Ranking</div>
+        <h2 class="section-title">Welches KI-Modell ist grüner?</h2>
+        <p class="section-lead">Unser Eco-Score basiert auf Parameterzahl, Transparenz des Anbieters, Lizenz und verfügbaren Energie-Daten. 🍃 = grün, ☠️ = problematisch.</p>
+
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" onclick="setFilter('all', this)">Alle Modelle</button>
+            <button class="filter-btn" onclick="setFilter('text', this)">💬 Textmodelle</button>
+            <button class="filter-btn" onclick="setFilter('image', this)">🖼️ Bildmodelle</button>
+            <button class="filter-btn" onclick="setFilter('open', this)">🔓 Open-Source</button>
+        </div>
+
+        <!-- Desktop table -->
+        <div class="ranking-table-wrap" id="desktopTable" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Modell / Anbieter</th>
+                        <th>Typ</th>
+                        <th>Eco-Score</th>
+                        <th>Transparenz</th>
+                        <th>Ethik / Lizenz</th>
+                        <th>Zertifikat</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Mobile / small cards -->
+        <div id="mobileCards"></div>
+    </div>
+</section>
+
+<!-- ── ECO RECHNER ── -->
+<section id="rechner">
+    <div class="section-inner">
+        <div class="section-label">Interaktiver Eco-Rechner</div>
+        <h2 class="section-title">Berechne deinen KI-Fußabdruck</h2>
+        <p class="section-lead">Wie viel Wasser und CO₂ verursacht dein Alltag mit KI-Assistenten? Probiere es aus.</p>
+
+        <div class="calculator-card">
+            <div class="calc-bg"></div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; position:relative; z-index:1;">
+                <div class="calc-input-wrap" style="grid-column:1/-1;">
+                    <label>Anzahl der Prompts / Anfragen heute</label>
+                    <input type="number" id="promptCount" value="50" min="1" max="10000" oninput="updateCalc()">
+                    <input type="range" id="promptSlider" min="1" max="500" value="50" oninput="syncSlider(this)">
+                </div>
+
+                <div class="calc-input-wrap">
+                    <label>Modell-Typ</label>
+                    <select id="modelType" onchange="updateCalc()">
+                        <option value="text">💬 Textmodell (z. B. GPT-4)</option>
+                        <option value="image">🖼️ Bildmodell (z. B. Midjourney)</option>
+                        <option value="small">⚡ Kleines Modell (z. B. Llama 8B)</option>
+                    </select>
+                </div>
+
+                <div class="calc-input-wrap">
+                    <label>Zeitraum</label>
+                    <select id="timePeriod" onchange="updateCalc()">
+                        <option value="1">Heute (1 Tag)</option>
+                        <option value="7">Diese Woche</option>
+                        <option value="30">Dieser Monat</option>
+                        <option value="365">Dieses Jahr</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="result-grid" style="position:relative; z-index:1;">
+                <div class="result-card">
+                    <div class="result-icon">💧</div>
+                    <div class="result-value" id="waterResult">0.5 L</div>
+                    <div class="result-label">Kühlwasser-Verbrauch</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">🚗</div>
+                    <div class="result-value" id="co2Result">350 m</div>
+                    <div class="result-label">CO₂-Äquivalent (Autofahrt)</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">💡</div>
+                    <div class="result-value" id="energyResult">0.05 kWh</div>
+                    <div class="result-label">Stromverbrauch (kWh)</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">🏊</div>
+                    <div class="result-value" id="bathResult">0.003×</div>
+                    <div class="result-label">Anteil an Badewanne (150 L)</div>
+                </div>
+            </div>
+
+            <p style="font-size:.7rem; color:#6b7280; margin-top:1.5rem; position:relative; z-index:1;">
+                ⚠️ Alle Werte basieren auf Schätzwerten aus Luccioni et al. (2023) und Li et al. (2023). Reale Werte variieren je nach Rechenzentrumstandort und Auslastung.
+            </p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ── QUELLEN ── -->
+<section id="quellen">
+    <div class="section-inner">
+        <div class="section-label">Quellenverzeichnis</div>
+        <h2 class="section-title">Wissenschaftliche Grundlage</h2>
+        <p class="section-lead">Alle verwendeten Quellen – transparent und nachvollziehbar.</p>
+
+        <div class="quellen-grid">
+            <div class="quelle-card">
+                <div class="quelle-icon">📄</div>
+                <div>
+                    <div class="quelle-title">Making AI Less Thirsty</div>
+                    <div class="quelle-meta">Li et al. · University of California · 2023</div>
+                    <div class="quelle-meta" style="margin-top:.2rem;">Wasserverbrauch von KI-Modellen während Training und Inferenz</div>
+                    <span class="quelle-type" style="background:#dcfce7; color:#15803d;">Peer Review</span>
+                </div>
+            </div>
+            <div class="quelle-card">
+                <div class="quelle-icon">📄</div>
+                <div>
+                    <div class="quelle-title">Power Hungry Processing</div>
+                    <div class="quelle-meta">Luccioni et al. · Hugging Face · 2023</div>
+                    <div class="quelle-meta" style="margin-top:.2rem;">Energieverbrauch verschiedener KI-Aufgaben im Vergleich</div>
+                    <span class="quelle-type" style="background:#dcfce7; color:#15803d;">Peer Review</span>
+                </div>
+            </div>
+            <div class="quelle-card">
+                <div class="quelle-icon">🏛️</div>
+                <div>
+                    <div class="quelle-title">Foundation Model Transparency Index</div>
+                    <div class="quelle-meta">Stanford HAI · 2023</div>
+                    <div class="quelle-meta" style="margin-top:.2rem;">Transparenz-Ranking der 10 größten KI-Anbieter</div>
+                    <span class="quelle-type" style="background:#dbeafe; color:#1e40af;">Report</span>
+                </div>
+            </div>
+            <div class="quelle-card">
+                <div class="quelle-icon">🌿</div>
+                <div>
+                    <div class="quelle-title">Google Environmental Report 2024</div>
+                    <div class="quelle-meta">Google LLC · 2024</div>
+                    <div class="quelle-meta" style="margin-top:.2rem;">Wasser- und Stromverbrauch aller Google-Rechenzentren</div>
+                    <span class="quelle-type" style="background:#fef3c7; color:#92400e;">Unternehmensbericht</span>
+                </div>
+            </div>
+            <div class="quelle-card">
+                <div class="quelle-icon">🔬</div>
+                <div>
+                    <div class="quelle-title">ACM Digital Library · doi:10.1145/3724499</div>
+                    <div class="quelle-meta">ACM · 2025</div>
+                    <div class="quelle-meta" style="margin-top:.2rem;">Energieeffizienz-Methoden für neuronale Netzwerke</div>
+                    <span class="quelle-type" style="background:#dcfce7; color:#15803d;">Peer Review</span>
+                </div>
+            </div>
+            <div class="quelle-card">
+                <div class="quelle-icon">📊</div>
+                <div>
+                    <div class="quelle-title">IEA Electricity 2024 Report</div>
+                    <div class="quelle-meta">International Energy Agency · 2024</div>
+                    <div class="quelle-meta" style="margin-top:.2rem;">Globaler Stromverbrauch von Rechenzentren und KI</div>
+                    <span class="quelle-type" style="background:#dbeafe; color:#1e40af;">Report</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── GLOSSAR ── -->
+<section id="glossar">
+    <div class="section-inner">
+        <div class="section-label">Glossar</div>
+        <h2 class="section-title">Wichtige Begriffe</h2>
+        <p class="section-lead">Kurze Erklärungen der wichtigsten Fachbegriffe in diesem Projekt.</p>
+
+        <div class="glossar-grid">
+            <div class="glossar-item">
+                <div class="glossar-term">LLM (Large Language Model)</div>
+                <div class="glossar-def">Ein KI-Modell, das mit Milliarden von Texten trainiert wurde und Sprache versteht und erzeugt. Beispiele: GPT-4, Claude, Llama.</div>
+            </div>
+            <div class="glossar-item">
+                <div class="glossar-term">Parameter</div>
+                <div class="glossar-def">Die Anzahl einstellbarer Gewichte in einem KI-Modell. Mehr Parameter = mehr Rechenleistung und Energiebedarf.</div>
+            </div>
+            <div class="glossar-item">
+                <div class="glossar-term">Inferenz</div>
+                <div class="glossar-def">Der Prozess, wenn ein trainiertes Modell eine Antwort generiert. Passiert bei jeder einzelnen Benutzeranfrage.</div>
+            </div>
+            <div class="glossar-item">
+                <div class="glossar-term">PUE (Power Usage Effectiveness)</div>
+                <div class="glossar-def">Effizienzmaß für Rechenzentren: 1,0 = perfekt (geht nicht), 1,2 = sehr gut, 2,0 = schlecht.</div>
+            </div>
+            <div class="glossar-item">
+                <div class="glossar-term">WUE (Water Usage Effectiveness)</div>
+                <div class="glossar-def">Wasserverbrauch pro IT-Leistungseinheit. Google's WUE lag 2023 bei 1,06 L/kWh.</div>
+            </div>
+            <div class="glossar-item">
+                <div class="glossar-term">Quantisierung</div>
+                <div class="glossar-def">Technik zur Reduktion der Modellgröße durch niedrigere Bit-Präzision – spart Energie ohne großen Qualitätsverlust.</div>
+            </div>
+            <div class="glossar-item">
+                <div class="glossar-term">Open Source KI</div>
+                <div class="glossar-def">Modelle, deren Gewichte öffentlich verfügbar sind. Können lokal betrieben werden – ohne Cloud-Server und deren Wasserverbrauch.</div>
+            </div>
+            <div class="glossar-item">
+                <div class="glossar-term">Constitutional AI</div>
+                <div class="glossar-def">Anthropics Methode, KI-Modelle mit festgelegten Prinzipien zu trainieren, anstatt nur auf menschliches Feedback angewiesen zu sein.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── TEAM ── -->
+<section id="team">
+    <div class="section-inner">
+        <div class="section-label">Projektteam</div>
+        <h2 class="section-title">Wer steckt dahinter?</h2>
+        <p class="section-lead">Dieses Projekt entstand im Rahmen des Seminar-Unterrichts (03–04/2026) an unserem Gymnasium.</p>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">A</div>
+                <div class="team-name">Arvid</div>
+                <div class="team-role"></div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">O</div>
+                <div class="team-name">Onno</div>
+                <div class="team-role"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">🧭 KI-Kompass</div>
+                <p class="footer-desc">
+                    Ein Schulprojekt zur kritischen Analyse von Ressourcenverbrauch und Transparenz moderner KI-Systeme. Erstellt im Seminar-Unterricht 2026.
+                </p>
+            </div>
+            <div>
+                <div class="footer-heading">Abschnitte</div>
+                <ul class="footer-links">
+                    <li><a href="#wissen">Faktencheck</a></li>
+                    <li><a href="#vergleich">Modell-Ranking</a></li>
+                    <li><a href="#rechner">Eco-Rechner</a></li>
+                    <li><a href="#verlauf">Projektverlauf</a></li>
+                    <li><a href="#glossar">Glossar</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Quellen</div>
+                <ul class="footer-links">
+                    <li><a href="#">Li et al. (2023)</a></li>
+                    <li><a href="#">Luccioni et al. (2023)</a></li>
+                    <li><a href="#">Stanford HAI (2023)</a></li>
+                    <li><a href="#">Google Env. Report 2024</a></li>
+                    <li><a href="#">ACM 10.1145/3724499</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Projekt KI-Kompass · Arvid & Onno · Alle Angaben ohne Gewähr · Version 1.0
+        </div>
+    </div>
+</footer>
+
+<script>
+// ── MODEL DATA ── //
+// cert: true  → 🌿 Grüner Chip  (score >= 4 and open source or top transparency)
+// cert: false → Kein Zertifikat
+const models = [
+    {
+        rank: 1,
+        name: "Stable Diffusion 3",
+        brand: "Stability AI",
+        type: "image",
+        openSource: true,
+        score: 5,
+        transparency: "Hoch",
+        ethik: "Open Source / Lokal ausführbar",
+        cert: true,
+        note: "Kann lokal betrieben werden – kein Cloud-Server nötig"
+    },
+    {
+        rank: 2,
+        name: "Claude 3.5 Sonnet",
+        brand: "Anthropic",
+        type: "text",
+        openSource: false,
+        score: 4,
+        transparency: "Mittel",
+        ethik: "Constitutional AI",
+        cert: true,
+        note: "Transparenteste proprietäre Alternative; Constitutional AI"
+    },
+    {
+        rank: 3,
+        name: "Llama 3 (70B)",
+        brand: "Meta",
+        type: "text",
+        openSource: true,
+        score: 4,
+        transparency: "Hoch",
+        ethik: "Offen lizenziert (Meta License)",
+        cert: true,
+        note: "Offen verfügbar; lokal betreibbar; Lizenz eingeschränkt"
+    },
+    {
+        rank: 4,
+        name: "Mistral 7B",
+        brand: "Mistral AI",
+        type: "text",
+        openSource: true,
+        score: 5,
+        transparency: "Hoch",
+        ethik: "Apache 2.0 (vollständig offen)",
+        cert: true,
+        note: "Kleinste Modell mit bester Effizienz; Apache-Lizenz"
+    },
+    {
+        rank: 5,
+        name: "GPT-4o",
+        brand: "OpenAI",
+        type: "text",
+        openSource: false,
+        score: 2,
+        transparency: "Niedrig",
+        ethik: "Proprietär / Geschlossen",
+        cert: false,
+        note: "Größte Nutzerbasis; kaum Umweltdaten veröffentlicht"
+    },
+    {
+        rank: 6,
+        name: "Gemini Ultra",
+        brand: "Google DeepMind",
+        type: "text",
+        openSource: false,
+        score: 3,
+        transparency: "Mittel",
+        ethik: "Proprietär / Google-Ökosystem",
+        cert: false,
+        note: "Google veröffentlicht Environmental Reports; Modelldetails geschlossen"
+    },
+    {
+        rank: 7,
+        name: "Midjourney v6",
+        brand: "Midjourney",
+        type: "image",
+        openSource: false,
+        score: 1,
+        transparency: "Sehr niedrig",
+        ethik: "Kritisch (Trainingsdaten-Herkunft unklar)",
+        cert: false,
+        note: "Keine Environmental Reports; Urheberrechtsprobleme bei Trainingsdaten"
+    },
+    {
+        rank: 8,
+        name: "DALL·E 3",
+        brand: "OpenAI",
+        type: "image",
+        openSource: false,
+        score: 2,
+        transparency: "Niedrig",
+        ethik: "Proprietär / Teils umstritten",
+        cert: false,
+        note: "Bildmodelle verbrauchen laut Luccioni 30× mehr als Textmodelle"
+    }
+];
+
+let currentFilter = 'all';
+
+function leaves(n) {
+    const full = Math.floor(n);
+    return '🍃'.repeat(full) + (n < 5 ? '<span style="opacity:.2">🍃</span>'.repeat(5 - full) : '');
+}
+
+function certBadge(cert) {
+    if (cert) {
+        return `<span class="badge badge-green cert-glow">🌿 Grüner Chip</span>`;
+    } else {
+        return `<span class="badge badge-gray">Kein Zertifikat</span>`;
+    }
+}
+
+function renderModels(filter) {
+    currentFilter = filter;
+    let data = models;
+    if (filter === 'text') data = models.filter(m => m.type === 'text');
+    if (filter === 'image') data = models.filter(m => m.type === 'image');
+    if (filter === 'open') data = models.filter(m => m.openSource);
+
+    // Desktop table
+    const tb = document.getElementById('tableBody');
+    tb.innerHTML = data.map((m, i) => `
+        <tr>
+            <td style="font-weight:700; color:#9ca3af; font-size:.85rem;">${i + 1}</td>
+            <td>
+                <div class="model-name">${m.name}</div>
+                <div class="model-brand">${m.brand}</div>
+                ${m.note ? `<div style="font-size:.72rem; color:#9ca3af; margin-top:.2rem;">${m.note}</div>` : ''}
+            </td>
+            <td><span class="type-pill">${m.type === 'text' ? '💬 Text' : '🖼️ Bild'}</span></td>
+            <td style="font-size:1rem;">${leaves(m.score)}</td>
+            <td>
+                <span class="badge ${m.transparency === 'Hoch' ? 'badge-green' : m.transparency === 'Mittel' ? 'badge-amber' : 'badge-red'}">
+                    ${m.transparency}
+                </span>
+            </td>
+            <td style="font-size:.8rem; color:#6b7280;">${m.ethik}</td>
+            <td>${certBadge(m.cert)}</td>
+        </tr>
+    `).join('');
+
+    // Mobile cards
+    const mc = document.getElementById('mobileCards');
+    mc.innerHTML = data.map(m => `
+        <div class="mobile-card">
+            <div class="mobile-card-header">
+                <div>
+                    <div style="font-weight:700;">${m.name}</div>
+                    <div style="font-size:.75rem; color:#9ca3af;">${m.brand}</div>
+                </div>
+                ${certBadge(m.cert)}
+            </div>
+            <div style="font-size:.95rem; margin:.75rem 0 .25rem;">${leaves(m.score)}</div>
+            <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.5rem;">
+                <span class="type-pill">${m.type === 'text' ? '💬 Text' : '🖼️ Bild'}</span>
+                <span class="badge ${m.transparency === 'Hoch' ? 'badge-green' : m.transparency === 'Mittel' ? 'badge-amber' : 'badge-red'}">
+                    ${m.transparency}
+                </span>
+            </div>
+            ${m.note ? `<div style="font-size:.75rem; color:#9ca3af; margin-top:.6rem;">${m.note}</div>` : ''}
+        </div>
+    `).join('');
+
+    // Show/hide desktop
+    const isDesktop = window.innerWidth >= 768;
+    document.getElementById('desktopTable').style.display = isDesktop ? 'block' : 'none';
+    document.getElementById('mobileCards').style.display = isDesktop ? 'none' : 'block';
+}
+
+function setFilter(f, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderModels(f);
+}
+
+window.addEventListener('resize', () => renderModels(currentFilter));
+
+// ── CALCULATOR ── //
+function syncSlider(el) {
+    document.getElementById('promptCount').value = el.value;
+    updateCalc();
+}
+
+function updateCalc() {
+    const n = parseFloat(document.getElementById('promptCount').value) || 0;
+    const type = document.getElementById('modelType').value;
+    const period = parseFloat(document.getElementById('timePeriod').value);
+    const total = n * period;
+
+    const factors = {
+        text:  { water: 0.01, co2km: 0.007, energy: 0.001 },
+        image: { water: 0.30, co2km: 0.21,  energy: 0.03  },
+        small: { water: 0.002, co2km: 0.0014, energy: 0.0002 }
+    };
+    const f = factors[type];
+
+    const water = total * f.water;
+    const co2m = total * f.co2km * 1000;
+    const energy = total * f.energy;
+    const bath = water / 150;
+
+    document.getElementById('waterResult').textContent = water < 1 ? `${(water * 1000).toFixed(0)} ml` : `${water.toFixed(2)} L`;
+    document.getElementById('co2Result').textContent = co2m < 1000 ? `${co2m.toFixed(0)} m` : `${(co2m / 1000).toFixed(2)} km`;
+    document.getElementById('energyResult').textContent = energy < 1 ? `${(energy * 1000).toFixed(1)} Wh` : `${energy.toFixed(3)} kWh`;
+    document.getElementById('bathResult').textContent = bath < 0.01 ? `${(bath * 100).toFixed(2)} %` : `${bath.toFixed(3)}×`;
+
+    // sync slider
+    const slider = document.getElementById('promptSlider');
+    if (n <= 500) slider.value = n;
+}
+
+// ── INIT ── //
+renderModels('all');
+updateCalc();
+</script>
+</body>
+</html>
