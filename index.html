@@ -390,9 +390,9 @@
     <a class="nav-logo" href="#">🧭 KI-Kompass</a>
     <ul class="nav-links">
         <li><a href="#wissen">Fakten</a></li>
+        <li><a href="#methodik">Methodik</a></li>
         <li><a href="#vergleich">Modell-Ranking</a></li>
         <li><a href="#rechner">Eco-Rechner</a></li>
-        <li><a href="#verlauf">Projektverlauf</a></li>
         <li><a href="#quellen">Quellen</a></li>
     </ul>
     <span class="nav-badge">v1.0 · SEMINAR 2026</span>
@@ -480,6 +480,44 @@
                 <div class="card-icon">✅</div>
                 <h3>Lösungsansätze</h3>
                 <p>Kleine, spezialisierte Modelle (z. B. Llama, Mistral) brauchen weniger Ressourcen. Ökoenergie-Rechenzentren, Quantisierung und lokale Ausführung reduzieren den Footprint erheblich.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── METHODIK / ECO-SCORE ── -->
+<section id="methodik" style="background: var(--sand);">
+    <div class="section-inner">
+        <div class="section-label">Bewertungsmodell</div>
+        <h2 class="section-title">Herleitung des Eco-Scores</h2>
+        <p class="section-lead">Da keine globalen Standards für grüne KI existieren, haben wir ein objektives Bewertungsverfahren entwickelt. Der finale Eco-Score (1 bis 5 Blätter) setzt sich aus drei gewichteten Teildimensionen zusammen.</p>
+
+        <!-- Formel Box -->
+        <div style="background: #fff; border-left: 4px solid var(--green); padding: 1.5rem 2rem; border-radius: 12px; margin-bottom: 2.5rem; font-family: 'JetBrains Mono', monospace; font-size: clamp(0.85rem, 2vw, 1.1rem); color: var(--ink); border-top: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+            <span style="color: var(--ink-light); font-size: 0.75rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem; letter-spacing: 0.05em; font-family: 'DM Sans', sans-serif; font-weight: 600;">Die Gewichtungsformel</span>
+            S<sub>total</sub> = (0.4 × S<sub>Effizienz</sub>) + (0.3 × S<sub>Transparenz</sub>) + (0.3 × S<sub>Ethik</sub>)
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <!-- Effizienz -->
+            <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 2rem;">
+                <div style="font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--green-mid); float: right; line-height: 1;">40%</div>
+                <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem; color: var(--ink);">Effizienz-Score</h3>
+                <p style="font-size: .9rem; color: var(--ink-mid); line-height: 1.7;">Basiert auf der Modellgröße (Parameterzahl) und der Inferenz-Effizienz. Große Sprach- oder Bildmodelle ohne Optimierung (z.B. GPT-4o) erhalten max. 2 Punkte. Kleine, effiziente Architekturen (wie Mistral 7B) erhalten 5 Punkte.</p>
+            </div>
+            
+            <!-- Transparenz -->
+            <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 2rem;">
+                <div style="font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--green-mid); float: right; line-height: 1;">30%</div>
+                <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem; color: var(--ink);">Transparenz-Score</h3>
+                <p style="font-size: .9rem; color: var(--ink-mid); line-height: 1.7;">Bewertet nach dem <em>Stanford Transparency Index</em>. Gibt das Unternehmen Trainingsdaten, Energie-Mix und PUE-Werte der genutzten Server an? Bei vollständiger Verweigerung (z. B. Midjourney) erfolgt eine harte Einstufung mit nur 1 Punkt.</p>
+            </div>
+            
+            <!-- Ethik & Lizenz -->
+            <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 2rem;">
+                <div style="font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--green-mid); float: right; line-height: 1;">30%</div>
+                <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem; color: var(--ink);">Ethik- & Lizenz-Score</h3>
+                <p style="font-size: .9rem; color: var(--ink-mid); line-height: 1.7;">Freie Lizenzen (z.B. Apache 2.0) erhalten 5 Punkte, da sie eine ressourcenschonende, lokale Ausführung ermöglichen. Proprietäre Systeme zwingen den Nutzer zur extremen Ineffizienz von Cloud-Servern und erhalten maximal 2 Punkte.</p>
             </div>
         </div>
     </div>
@@ -736,9 +774,9 @@
                 <div class="footer-heading">Abschnitte</div>
                 <ul class="footer-links">
                     <li><a href="#wissen">Faktencheck</a></li>
+                    <li><a href="#methodik">Methodik</a></li>
                     <li><a href="#vergleich">Modell-Ranking</a></li>
                     <li><a href="#rechner">Eco-Rechner</a></li>
-                    <li><a href="#verlauf">Projektverlauf</a></li>
                     <li><a href="#glossar">Glossar</a></li>
                 </ul>
             </div>
